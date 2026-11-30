@@ -333,7 +333,7 @@ function castDamageSkill(attacker, mySide, target, oppSide, skill, t, hits) {
   const cd = critDmgOf(attacker, mySide, t);
   const base = skill.kind === "burstHp" ? attacker.hpMax * skill.hpDmgMult : attacker.atk * skill.burstMult;
   const dealt = dealDamage({ attacker, mySide, target, oppSide, baseDmg: base * (isCrit ? cd : 1), isSkill: true, t });
-  hits.push({ t, actor: attacker.characterId, targetId: target.characterId, isSkill: true, skillKind: skill.kind, dmg: Math.round(dealt) });
+  hits.push({ t, actor: attacker.characterId, targetId: target.characterId, isSkill: true, skillKind: skill.kind, skillName: skill.skillName || skill.name || null, crit: isCrit || undefined, dmg: Math.round(dealt) });
 }
 
 function castExecute(attacker, mySide, target, oppSide, skill, t, hits) {
@@ -345,7 +345,7 @@ function castExecute(attacker, mySide, target, oppSide, skill, t, hits) {
     hits.push({ t, actor: guardian.characterId, kind: "executeReflect", targetId: attacker.characterId });
   } else {
     applyDamageToFighter(target, oppSide, target.hp, t);
-    hits.push({ t, actor: attacker.characterId, kind: "execute", targetId: target.characterId });
+    hits.push({ t, actor: attacker.characterId, kind: "execute", skillName: skill.skillName || skill.name || null, targetId: target.characterId });
   }
   return true;
 }
@@ -364,7 +364,7 @@ function resolveAttack(attacker, mySide, oppSide, t, hits) {
     const isCrit = rollCrit(attacker, mySide, t);
     const cd = critDmgOf(attacker, mySide, t);
     const dealt = dealDamage({ attacker, mySide, target, oppSide, baseDmg: attacker.atk * (isCrit ? cd : 1), isSkill: false, t });
-    hits.push({ t, actor: attacker.characterId, targetId: target.characterId, isSkill: false, dmg: Math.round(dealt) });
+    hits.push({ t, actor: attacker.characterId, targetId: target.characterId, isSkill: false, crit: isCrit || undefined, dmg: Math.round(dealt) });
     return;
   }
 
@@ -392,7 +392,7 @@ function resolveAttack(attacker, mySide, oppSide, t, hits) {
         }
       }
       const healed = skill.kind === "heal" ? Math.round(handlerResult || 0) : undefined;
-      hits.push({ t, actor: attacker.characterId, isSkill: true, skillKind: skill.kind, dmg: Math.round(convertedDmg), ...(healed !== undefined ? { heal: healed } : {}) });
+      hits.push({ t, actor: attacker.characterId, isSkill: true, skillKind: skill.kind, skillName: skill.skillName || skill.name || null, dmg: Math.round(convertedDmg), ...(healed !== undefined ? { heal: healed } : {}) });
     }
     if (!oppSide.fighters.some(isCombatant)) break; // 상대가 전멸했으면 나머지 스킬은 의미 없음
   }

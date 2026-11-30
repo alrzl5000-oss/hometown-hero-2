@@ -45,7 +45,7 @@ export async function render(page) {
           <div class="t3 xs" style="text-align:center;">${a.unlockedSlots ? `기본 ${fmt(50000)} × 고정한 줄 1개당 ×1.6` : "계정 Lv.10부터 열려요"}</div></div>
         <div class="card pad col"><div><div class="h3">프리셋</div><div class="t3 xs">슬롯 3개가 각자 따로 재설정돼요. 전환은 무료 · 즉시</div></div>
           ${a.presets.map((p, i) => `<div class="well" style="padding:10px 12px;display:flex;align-items:center;gap:10px;${i === act ? "outline:1px solid rgba(163,230,53,.5);" : ""}"><b class="small" style="flex:0 0 auto;">프리셋 ${i + 1}</b>
-            <span class="t3 xs grow ell">${p.lines.length ? p.lines.map((l) => esc(S.meta.abilityGradeLabel[l.grade])).join(" · ") : "비어 있음"}</span>
+            <span class="t3 xs grow ell">${p.lines.filter(Boolean).length ? p.lines.filter(Boolean).map((l) => esc(S.meta.abilityGradeLabel[l.grade])).join(" · ") : "비어 있음"}</span>
             <button class="btn xs ${i === act ? "pri" : ""}" data-use="${i}" ${i === act ? "disabled" : ""}>${i === act ? "사용 중" : "사용"}</button></div>`).join("")}</div>
       </div></div>`;
   };

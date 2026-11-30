@@ -253,6 +253,8 @@ function scaleMagnitude(kind, baseValue, rarityMult, powerRatio, jitter) {
 // ---------------------------------------------------------------------------
 // 5. 캐릭터별 스킬 2개(주 스킬 + 보조 스킬) 생성
 // ---------------------------------------------------------------------------
+// 주 스킬 이름(연출용) — 직업마다 하나
+const PRIMARY_SKILL_NAME = { tanker: "철벽 수호", dealer: "필살 강타", ranged: "관통 사격", assassin: "그림자 난도", support: "치유의 빛" };
 export function skillsForCharacter(characterId, cls, rarity) {
   const rarityMult = RARITY_SKILL_MULT[rarity];
 
@@ -264,6 +266,7 @@ export function skillsForCharacter(characterId, cls, rarity) {
   const primaryField = SCALE_FIELD_BY_KIND[primaryBase.kind];
   const primarySkill = {
     key: "primary",
+    skillName: PRIMARY_SKILL_NAME[cls] || null, // 전투 연출(스킬명 외치기)용
     kind: primaryBase.kind,
     manaCost: Math.round(primaryBase.manaCostBase * costRatio),
     passive: false,
